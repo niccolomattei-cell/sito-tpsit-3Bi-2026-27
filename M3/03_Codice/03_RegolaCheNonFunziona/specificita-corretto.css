@@ -1,0 +1,77 @@
+/* ==========================================================================
+   Le tre situazioni di specificita.css, risolte.
+   Da confrontare riga per riga con il foglio difettoso.
+   ========================================================================== */
+
+body {
+  font-family: Verdana, Geneva, sans-serif;
+  color: #222222;
+  background-color: #f4f4f2;
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 1.5rem;
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3 {
+  color: #1f3864;
+}
+
+/* --------------------------------------------------------------------------
+   Caso 1 risolto
+   --------------------------------------------------------------------------
+   L'identificatore è stato sostituito da una classe, così la regola
+   generale scende da 1-0-1 a 0-1-1. La regola particolare è stata scritta
+   nella forma li.urgente, che vale anch'essa 0-1-1: a parità di
+   specificità vince l'ultima scritta, quindi va tenuta dopo.
+   Regola pratica che vale per tutto il modulo: gli identificatori servono
+   a essere raggiunti da un collegamento, non a essere colorati. Per
+   colorare si usano le classi.                                             */
+
+.elenco-avvisi li {
+  color: #333333;
+}
+
+li.urgente {
+  color: #b3261e;
+  font-weight: bold;
+}
+
+/* --------------------------------------------------------------------------
+   Caso 2 risolto
+   --------------------------------------------------------------------------
+   La seconda regola .scheda è stata cancellata. Un foglio di stile non
+   deve contenere due regole con lo stesso selettore: se serve cambiare un
+   valore, si cambia dove il valore è già scritto.                          */
+
+.scheda {
+  background-color: #dfe7f3;
+  border: 1px solid #b8c6dd;
+  padding: 1rem;
+}
+
+.scheda h3 {
+  margin-top: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Caso 3 risolto
+   --------------------------------------------------------------------------
+   Nel CSS non è cambiato nulla: è stato tolto l'attributo style
+   dall'HTML. Quando una dichiarazione del foglio esterno risulta barrata
+   sotto element.style, la correzione è sempre nell'HTML.                   */
+
+.nota-importante {
+  color: #b3261e;
+  font-weight: bold;
+}
+
+footer {
+  color: #666666;
+  border-top: 1px solid #c8c8c4;
+  padding-top: 0.75rem;
+  margin-top: 2rem;
+  font-size: 0.85rem;
+}

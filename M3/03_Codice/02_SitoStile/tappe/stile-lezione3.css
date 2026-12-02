@@ -1,0 +1,267 @@
+/* ==========================================================================
+   Sito del laboratorio di informatica - foglio di stile
+   Tappa 3 di 5, lezione del 23 novembre 2026.
+   Argomento: modello a scatola. Spaziatura interna, bordo, margine,
+   proprietà dimensionali e box-sizing.
+   Tutte le misure di questa tappa sono in pixel: nella lezione 4 le
+   principali diventano rem ed em.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   0. La regola che va scritta per prima in ogni foglio di stile
+   --------------------------------------------------------------------------
+   Il selettore universale * corrisponde a ogni elemento del documento.
+   Con box-sizing: border-box la larghezza dichiarata comprende la
+   spaziatura interna e il bordo: una scatola larga 300 pixel resta larga
+   300 pixel qualunque padding le si aggiunga. L'esempio 04_ModelloScatola
+   mostra la differenza rispetto al comportamento predefinito. */
+
+* {
+  box-sizing: border-box;
+}
+
+/* --------------------------------------------------------------------------
+   1. Impostazioni generali e larghezza della pagina
+   -------------------------------------------------------------------------- */
+
+/* Lo sfondo va dichiarato anche su html. Senza questa regola il browser
+   estende a tutta la finestra lo sfondo del corpo, e la colonna centrata
+   non si distingue dal resto. */
+
+html {
+  background-color: #e5e5e0;
+}
+
+body {
+  font-family: Verdana, Geneva, sans-serif;
+  color: #222222;
+  background-color: #f4f4f2;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 24px;
+  border: 1px solid #d0d0cc;
+}
+
+h1,
+h2,
+h3 {
+  color: #1f3864;
+}
+
+a {
+  color: #1f3864;
+}
+
+code {
+  font-family: Consolas, "Courier New", monospace;
+  background-color: #ececec;
+  padding: 1px 4px;
+  border: 1px solid #dcdcdc;
+}
+
+/* --------------------------------------------------------------------------
+   2. Testata
+   -------------------------------------------------------------------------- */
+
+header {
+  padding-bottom: 12px;
+  border-bottom: 3px solid #1f3864;
+  margin-bottom: 16px;
+}
+
+.sottotitolo {
+  color: #4a4a4a;
+  letter-spacing: 1px;
+  margin: 8px 0 0 0;
+}
+
+/* --------------------------------------------------------------------------
+   3. Barra di navigazione
+   -------------------------------------------------------------------------- */
+
+/* Il segno di elenco e il rientro predefinito di ul appartengono al
+   browser, non al documento: vanno tolti esplicitamente. */
+
+nav ul {
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+  border-bottom: 1px solid #c8c8c4;
+}
+
+nav li {
+  padding: 6px 0;
+}
+
+nav a {
+  color: #1f3864;
+  text-decoration: none;
+}
+
+nav a:hover {
+  color: #b4441c;
+  text-decoration: underline;
+}
+
+.voce-attiva {
+  color: #b4441c;
+  font-weight: bold;
+}
+
+/* --------------------------------------------------------------------------
+   4. Avvisi della pagina principale
+   -------------------------------------------------------------------------- */
+
+/* La scatola dell'avviso: contenuto, 16 pixel di spaziatura interna,
+   un bordo spesso solo a sinistra e 16 pixel di margine sotto, che
+   separano un avviso dal successivo. */
+
+.avviso {
+  background-color: #ffffff;
+  padding: 16px;
+  border: 1px solid #dcdcd8;
+  border-left: 5px solid #b4441c;
+  margin-bottom: 16px;
+}
+
+.data-pubblicazione {
+  color: #767676;
+  font-style: italic;
+  margin-bottom: 0;
+}
+
+/* --------------------------------------------------------------------------
+   5. Pagina delle attrezzature
+   -------------------------------------------------------------------------- */
+
+.scheda-sezione {
+  background-color: #ffffff;
+  padding: 16px;
+  border: 1px solid #dcdcd8;
+}
+
+.scheda-tecnica dt {
+  color: #1f3864;
+  font-weight: bold;
+  margin-top: 8px;
+}
+
+.scheda-tecnica dd {
+  margin-left: 24px;
+}
+
+.elenco-programmi > ul > li {
+  font-weight: bold;
+  margin-bottom: 4px;
+}
+
+.elenco-programmi > ul > li ul {
+  font-weight: normal;
+  margin-top: 4px;
+}
+
+/* --------------------------------------------------------------------------
+   6. Tabella dell'orario
+   -------------------------------------------------------------------------- */
+
+/* Senza border-collapse ogni cella disegna il proprio bordo e i bordi
+   adiacenti restano affiancati, con un solco visibile in mezzo. */
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+caption {
+  color: #4a4a4a;
+  padding-bottom: 8px;
+}
+
+th,
+td {
+  border: 1px solid #b6b6b6;
+  padding: 8px;
+}
+
+thead th {
+  background-color: #1f3864;
+  color: #ffffff;
+}
+
+tbody tr:nth-child(even) {
+  background-color: #eef1f6;
+}
+
+tbody tr:nth-child(odd) {
+  background-color: #ffffff;
+}
+
+td.libero {
+  background-color: #e2efe6;
+  color: #26593f;
+  font-weight: bold;
+}
+
+.intervallo {
+  color: #767676;
+  font-style: italic;
+}
+
+.nota {
+  color: #4a4a4a;
+}
+
+/* --------------------------------------------------------------------------
+   7. Pagina di prenotazione
+   -------------------------------------------------------------------------- */
+
+fieldset {
+  border: 1px solid #c8c8c4;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+legend {
+  color: #1f3864;
+  font-weight: bold;
+  padding: 0 8px;
+}
+
+.campo {
+  padding: 6px;
+  border: 1px solid #9a9a96;
+  background-color: #ffffff;
+}
+
+.pulsante-principale {
+  background-color: #1f3864;
+  color: #ffffff;
+  font-weight: bold;
+  padding: 10px 20px;
+  border: 1px solid #1f3864;
+}
+
+.pulsante-secondario {
+  background-color: #e4e4e4;
+  color: #222222;
+  padding: 10px 20px;
+  border: 1px solid #9a9a96;
+}
+
+/* --------------------------------------------------------------------------
+   8. Riquadro laterale e piè di pagina
+   -------------------------------------------------------------------------- */
+
+aside {
+  background-color: #eef1f6;
+  border: 1px solid #ccd4e0;
+  padding: 16px;
+  margin-top: 24px;
+}
+
+footer {
+  color: #666666;
+  border-top: 1px solid #c8c8c4;
+  padding-top: 12px;
+  margin-top: 24px;
+}

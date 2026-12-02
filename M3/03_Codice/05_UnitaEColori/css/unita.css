@@ -1,0 +1,163 @@
+/* ==========================================================================
+   Unità di misura, notazioni di colore, sfondi e proprietà del testo.
+
+   ATTENZIONE AI PERCORSI. Questo file sta in css/, mentre le immagini
+   stanno in immagini/. Un percorso scritto dentro un foglio di stile è
+   relativo alla posizione del FOGLIO, non a quella della pagina che lo
+   collega: da qui l'immagine si raggiunge con ../immagini/, anche se la
+   pagina che usa il foglio sta nella cartella superiore.
+   È l'errore più frequente quando si riordina un progetto in cartelle.
+   ========================================================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 100%;     /* 1rem = la dimensione scelta dall'utente, di norma 16px */
+}
+
+body {
+  font-family: Verdana, Geneva, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #222222;
+  background-color: #f4f4f2;
+  max-width: 50rem;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+h1,
+h2 {
+  color: #1f3864;
+}
+
+code {
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 0.9em;
+  background-color: #ececec;
+  padding: 1px 4px;
+}
+
+kbd {
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 0.9em;
+  background-color: #333333;
+  color: #ffffff;
+  padding: 1px 5px;
+}
+
+/* --------------------------------------------------------------------------
+   Testata con immagine di sfondo
+   --------------------------------------------------------------------------
+   background-image accetta un percorso fra parentesi dopo url.
+   background-repeat: no-repeat impedisce la ripetizione a tappezzeria.
+   background-position colloca l'immagine; background-size ne fissa la
+   dimensione. padding-left tiene il testo lontano dall'immagine: senza,
+   il titolo ci finirebbe sopra, perché lo sfondo non occupa spazio. */
+
+.testata {
+  background-color: #ffffff;
+  background-image: url("../immagini/logo-laboratorio.svg");
+  background-repeat: no-repeat;
+  background-position: 16px center;
+  background-size: 64px 64px;
+  padding: 1rem 1rem 1rem 6rem;
+  border: 1px solid #d0d0cc;
+  border-left: 5px solid #1f3864;
+  margin-bottom: 2rem;
+}
+
+.testata h1 {
+  margin-top: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Unità di misura
+   -------------------------------------------------------------------------- */
+
+.contenitore-venti {
+  font-size: 20px;       /* è questo il riferimento di em e di % qui dentro */
+  background-color: #ffffff;
+  border: 1px solid #d0d0cc;
+  padding: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.misura-px       { font-size: 24px;  }   /* assoluta */
+.misura-em       { font-size: 1.5em; }   /* relativa al contenitore: 20 x 1.5 = 30px */
+.misura-rem      { font-size: 1.5rem;}   /* relativa a html: 16 x 1.5 = 24px */
+.misura-percento { font-size: 150%;  }   /* come em: 30px */
+.misura-pt       { font-size: 18pt;  }   /* 1pt = 1/72 di pollice = 4/3 di px */
+
+/* --------------------------------------------------------------------------
+   Notazioni di colore
+   -------------------------------------------------------------------------- */
+
+.colore-nome,
+.colore-esadecimale,
+.colore-rgb,
+.colore-hsl,
+.colore-trasparente {
+  color: #ffffff;
+  padding: 0.6rem;
+  margin: 0 0 2px 0;
+}
+
+.colore-nome        { background-color: steelblue; }
+.colore-esadecimale { background-color: #4682b4; }
+.colore-rgb         { background-color: rgb(70, 130, 180); }
+.colore-hsl         { background-color: hsl(207, 44%, 49%); }
+
+/* Il quarto valore è l'opacità, da 0 (invisibile) a 1 (pieno).
+   Con 0.25 il testo bianco non è più leggibile: va scurito. */
+
+.colore-trasparente {
+  background-color: rgba(70, 130, 180, 0.25);
+  color: #1f3864;
+}
+
+/* --------------------------------------------------------------------------
+   Sfondo composto
+   -------------------------------------------------------------------------- */
+
+.sfondo-composto {
+  background-color: #eef1f6;
+  background-image: url("../immagini/logo-laboratorio.svg");
+  background-repeat: repeat-x;
+  background-position: left bottom;
+  background-size: 40px 40px;
+  border: 1px solid #ccd4e0;
+  padding: 1rem 1rem 3.5rem 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.sfondo-composto p {
+  margin: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Proprietà del testo
+   -------------------------------------------------------------------------- */
+
+.testo-lavorato {
+  text-align: right;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  word-spacing: 0.2em;
+  line-height: 2;
+  font-size: 0.9rem;
+  color: #1f3864;
+  background-color: #ffffff;
+  border: 1px solid #d0d0cc;
+  padding: 1rem;
+}
+
+footer {
+  color: #666666;
+  font-size: 0.85rem;
+  border-top: 1px solid #c8c8c4;
+  padding-top: 0.75rem;
+  margin-top: 2rem;
+}

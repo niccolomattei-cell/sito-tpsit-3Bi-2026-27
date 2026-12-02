@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <title>Elementi di blocco, in linea e la proprietà display</title>
+  <link rel="stylesheet" href="blocco.css">
+</head>
+<body>
+
+  <h1>Elementi di blocco, in linea e la proprietà display</h1>
+
+  <p>
+    Ogni elemento HTML nasce con un comportamento predefinito. Un elemento
+    di blocco occupa tutta la larghezza disponibile e fa andare a capo ciò
+    che lo segue: sono di blocco <code>p</code>, <code>h1</code>,
+    <code>div</code>, <code>section</code>, <code>ul</code>,
+    <code>li</code>. Un elemento in linea occupa solo lo spazio del proprio
+    contenuto e resta nella riga: sono in linea <code>a</code>,
+    <code>strong</code>, <code>em</code>, <code>span</code>,
+    <code>code</code> e <code>label</code>. La proprietà
+    <code>display</code> permette di cambiare questo comportamento.
+  </p>
+
+  <p>
+    Anche <code>img</code> è un elemento in linea, ma fa eccezione perché ha
+    dimensioni proprie: accetta <code>width</code>, <code>height</code> e i
+    margini su tutti i lati. È il motivo per cui la regola
+    <code>img { max-width: 100%; }</code> del foglio di stile del sito
+    funziona.
+  </p>
+
+  <h2>Due elementi di blocco</h2>
+
+  <div class="riquadro">Primo riquadro: è un div, quindi di blocco.</div>
+  <div class="riquadro">Secondo riquadro: va a capo, anche se ci sarebbe spazio.</div>
+
+  <h2>Due elementi in linea</h2>
+
+  <p>
+    <span class="etichetta">Aula 214</span>
+    <span class="etichetta">24 postazioni</span>
+    restano sulla stessa riga. Provare a dare loro una larghezza non serve a
+    nulla: uno <code>span</code> ignora <code>width</code>,
+    <code>height</code> e i margini verticali.
+  </p>
+
+  <h2>Gli stessi elementi dichiarati inline-block</h2>
+
+  <p>
+    <span class="etichetta-blocco">Aula 214</span>
+    <span class="etichetta-blocco">24 postazioni</span>
+    restano affiancati come prima, ma ora accettano larghezza, altezza e
+    margini su tutti i lati. È il valore che serve per costruire una barra
+    di navigazione orizzontale senza uscire dal flusso normale.
+  </p>
+
+  <h2>Un elenco che diventa una barra orizzontale</h2>
+
+  <ul class="menu">
+    <li><a href="blocco.html">Home</a></li>
+    <li><a href="blocco.html">Attrezzature</a></li>
+    <li><a href="blocco.html">Orario</a></li>
+    <li><a href="blocco.html">Prenotazione</a></li>
+  </ul>
+
+  <p>
+    Le voci sono <code>li</code>, cioè elementi di blocco, e si
+    incolonnerebbero una sotto l'altra. Dichiarandole
+    <code>inline-block</code> si dispongono in riga. Il collegamento
+    interno, anch'esso <code>inline-block</code>, riceve una spaziatura
+    interna: l'area sensibile al clic diventa tutto il rettangolo della
+    voce e non soltanto il testo. Nel modulo M4 la stessa barra verrà
+    rifatta con Flexbox, che risolve lo stesso problema in modo più
+    diretto.
+  </p>
+
+  <h2>Un paragrafo di blocco reso in linea</h2>
+
+  <div class="riquadro-contenitore">
+    <p class="reso-in-linea">Primo paragrafo.</p>
+    <p class="reso-in-linea">Secondo paragrafo.</p>
+    <p class="reso-in-linea">Terzo paragrafo.</p>
+  </div>
+
+  <h2>Nascondere un elemento: due modi diversi</h2>
+
+  <p>
+    Qui sotto ci sono quattro paragrafi. Il secondo ha
+    <code>display: none</code> e sparisce del tutto, senza occupare spazio:
+    a schermo non se ne vede traccia. Il terzo ha
+    <code>visibility: hidden</code> ed è invisibile, ma il suo spazio resta,
+    e infatti fra la prima e l'ultima riga visibile si vede un rettangolo
+    vuoto. Entrambi restano comunque nell'albero del documento: va
+    confermato ispezionando la pagina.
+  </p>
+
+  <p class="riga-visibile">Riga visibile.</p>
+  <p class="riga-rimossa">Riga con display: none.</p>
+  <p class="riga-invisibile">Riga con visibility: hidden.</p>
+  <p class="riga-visibile">Ultima riga visibile.</p>
+
+  <footer>
+    <p>Esempio del modulo M3 - Laboratorio di TPSIT, classe 3Bi.</p>
+  </footer>
+
+</body>
+</html>

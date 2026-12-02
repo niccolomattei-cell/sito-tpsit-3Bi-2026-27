@@ -1,0 +1,159 @@
+/* ==========================================================================
+   Elementi di blocco, elementi in linea e la proprietà display.
+   Tutto in flusso normale: nessun posizionamento, nessun Flexbox.
+   ========================================================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Verdana, Geneva, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #222222;
+  background-color: #f4f4f2;
+  max-width: 50rem;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+h1,
+h2 {
+  color: #1f3864;
+}
+
+code {
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 0.9em;
+  background-color: #ececec;
+  padding: 1px 4px;
+}
+
+/* --------------------------------------------------------------------------
+   Elementi di blocco
+   --------------------------------------------------------------------------
+   Nessuna larghezza è dichiarata: un elemento di blocco prende da solo
+   tutta la larghezza del contenitore. */
+
+.riquadro {
+  background-color: #ffffff;
+  border: 1px solid #1f3864;
+  padding: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+/* --------------------------------------------------------------------------
+   Elementi in linea
+   --------------------------------------------------------------------------
+   width, height e i margini verticali sono dichiarati ma non hanno
+   effetto: su un elemento in linea il browser li ignora. La spaziatura
+   interna invece si vede, ma non spinge via le righe vicine: deborda
+   sopra e sotto. È il motivo per cui un elemento in linea non si usa per
+   costruire scatole. */
+
+.etichetta {
+  background-color: #dfe7f3;
+  border: 1px solid #1f3864;
+  width: 200px;          /* ignorata */
+  height: 60px;          /* ignorata */
+  margin-top: 2rem;      /* ignorata */
+  margin-bottom: 2rem;   /* ignorata */
+  padding: 0.3rem;
+}
+
+/* --------------------------------------------------------------------------
+   inline-block: in linea fuori, di blocco dentro
+   -------------------------------------------------------------------------- */
+
+.etichetta-blocco {
+  display: inline-block;
+  background-color: #e2efe6;
+  border: 1px solid #26593f;
+  width: 200px;          /* ora vale */
+  margin-top: 0.5rem;    /* ora vale */
+  padding: 0.3rem;
+  text-align: center;
+}
+
+/* --------------------------------------------------------------------------
+   La barra di navigazione orizzontale nel flusso normale
+   -------------------------------------------------------------------------- */
+
+.menu {
+  list-style-type: none;
+  margin: 0 0 1rem 0;
+  padding: 0;
+  border-bottom: 2px solid #1f3864;
+}
+
+.menu li {
+  display: inline-block;
+}
+
+.menu a {
+  display: inline-block;
+  padding: 0.5rem 0.9rem;
+  color: #1f3864;
+  text-decoration: none;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+}
+
+.menu a:hover {
+  background-color: #e6e9f0;
+  color: #b4441c;
+}
+
+/* --------------------------------------------------------------------------
+   Un elemento di blocco reso in linea
+   --------------------------------------------------------------------------
+   I tre paragrafi si dispongono di seguito sulla stessa riga, come se
+   fossero parole, e gli spazi bianchi dell'HTML fra un paragrafo e
+   l'altro diventano spazi visibili. */
+
+.riquadro-contenitore {
+  background-color: #ffffff;
+  border: 1px solid #d0d0cc;
+  padding: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.reso-in-linea {
+  display: inline;
+  background-color: #fdf3d8;
+}
+
+/* --------------------------------------------------------------------------
+   Nascondere un elemento
+   --------------------------------------------------------------------------
+   display: none toglie l'elemento dal flusso: non occupa spazio e non
+   viene letto dai lettori di schermo.
+   visibility: hidden lo rende invisibile ma gli lascia lo spazio. */
+
+.riga-visibile {
+  background-color: #ffffff;
+  border: 1px solid #d0d0cc;
+  padding: 0.4rem;
+  margin: 0 0 0.3rem 0;
+}
+
+.riga-rimossa {
+  display: none;
+}
+
+.riga-invisibile {
+  visibility: hidden;
+  background-color: #ffffff;
+  border: 1px solid #d0d0cc;
+  padding: 0.4rem;
+  margin: 0 0 0.3rem 0;
+}
+
+footer {
+  color: #666666;
+  font-size: 0.85rem;
+  border-top: 1px solid #c8c8c4;
+  padding-top: 0.75rem;
+  margin-top: 2rem;
+}

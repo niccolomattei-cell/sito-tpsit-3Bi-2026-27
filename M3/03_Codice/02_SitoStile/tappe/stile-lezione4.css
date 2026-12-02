@@ -1,0 +1,330 @@
+/* ==========================================================================
+   Sito del laboratorio di informatica - foglio di stile
+   Tappa 4 di 5, lezione del 30 novembre 2026.
+   Argomento: proprietà del testo, notazioni di colore, sfondi e unità di
+   misura. Le misure che dipendono dal testo passano da px a rem e a em;
+   restano in pixel solo i bordi, che non devono crescere con il carattere.
+   ========================================================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+/* --------------------------------------------------------------------------
+   1. La base delle unità relative
+   --------------------------------------------------------------------------
+   1rem vale sempre la dimensione del carattere dell'elemento html, che
+   per impostazione predefinita è 16 pixel. Dichiararla al 100% significa
+   lasciarla uguale a quella scelta dall'utente nelle preferenze del
+   browser: chi ha bisogno di un testo più grande lo ottiene, e tutto il
+   sito cresce con lui. Scrivere qui 14px annullerebbe quella scelta. */
+
+html {
+  font-size: 100%;
+  background-color: #e5e5e0;
+}
+
+/* --------------------------------------------------------------------------
+   2. Corpo della pagina: le tre notazioni di colore a confronto
+   -------------------------------------------------------------------------- */
+
+body {
+  font-family: Verdana, Geneva, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #222222;               /* notazione esadecimale */
+  background-color: rgb(244, 244, 242);  /* notazione rgb */
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: 1.5rem;
+  border: 1px solid #d0d0cc;
+}
+
+/* line-height senza unità vale 1,6 volte la dimensione del carattere di
+   ogni elemento che eredita il valore, non 1,6 volte quella del corpo.
+   È il motivo per cui si scrive 1.6 e non 1.6em. */
+
+/* --------------------------------------------------------------------------
+   3. Gerarchia tipografica
+   -------------------------------------------------------------------------- */
+
+h1,
+h2,
+h3 {
+  color: #1f3864;
+  line-height: 1.25;
+}
+
+h1 {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+h2 {
+  font-size: 1.4rem;
+  margin-top: 1.5rem;
+}
+
+h3 {
+  font-size: 1.15rem;
+}
+
+p {
+  margin: 0 0 1rem 0;
+}
+
+a {
+  color: #1f3864;
+}
+
+a:hover {
+  color: #b4441c;
+}
+
+code {
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 0.9em;             /* em: relativo al testo che contiene il codice */
+  background-color: #ececec;
+  padding: 1px 4px;
+  border: 1px solid #dcdcdc;
+}
+
+/* --------------------------------------------------------------------------
+   4. Testata
+   -------------------------------------------------------------------------- */
+
+header {
+  padding-bottom: 0.75rem;
+  border-bottom: 3px solid #1f3864;
+  margin-bottom: 1rem;
+}
+
+.sottotitolo {
+  color: #4a4a4a;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin: 0.5rem 0 0 0;
+}
+
+/* --------------------------------------------------------------------------
+   5. Barra di navigazione
+   -------------------------------------------------------------------------- */
+
+nav ul {
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+  border-bottom: 1px solid #c8c8c4;
+}
+
+nav li {
+  padding: 0.4rem 0;
+}
+
+nav a {
+  color: #1f3864;
+  text-decoration: none;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+}
+
+nav a:hover {
+  color: #b4441c;
+  text-decoration: underline;
+}
+
+.voce-attiva {
+  color: #b4441c;
+  font-weight: bold;
+}
+
+/* --------------------------------------------------------------------------
+   6. Avvisi della pagina principale
+   -------------------------------------------------------------------------- */
+
+.avviso {
+  background-color: #ffffff;
+  padding: 1rem;
+  border: 1px solid #dcdcd8;
+  border-left: 5px solid #b4441c;
+  margin-bottom: 1rem;
+}
+
+.avviso h3 {
+  margin-top: 0;
+}
+
+.data-pubblicazione {
+  color: #767676;
+  font-size: 0.85rem;
+  font-style: italic;
+  margin-bottom: 0;
+}
+
+/* --------------------------------------------------------------------------
+   7. Pagina delle attrezzature
+   -------------------------------------------------------------------------- */
+
+.scheda-sezione {
+  background-color: #ffffff;
+  padding: 1rem;
+  border: 1px solid #dcdcd8;
+}
+
+.scheda-tecnica dt {
+  color: #1f3864;
+  font-weight: bold;
+  margin-top: 0.5rem;
+}
+
+.scheda-tecnica dd {
+  margin-left: 1.5rem;
+}
+
+.elenco-programmi > ul > li {
+  font-weight: bold;
+  margin-bottom: 0.25rem;
+}
+
+.elenco-programmi > ul > li ul {
+  font-weight: normal;
+  margin-top: 0.25rem;
+}
+
+/* --------------------------------------------------------------------------
+   8. Tabella dell'orario: notazione hsl
+   --------------------------------------------------------------------------
+   hsl indica tonalità, saturazione e luminosità. Tenendo fermi i primi due
+   valori e cambiando solo il terzo si ottiene una famiglia di colori che
+   stanno bene insieme: è il modo più semplice per costruire una gamma. */
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.9rem;
+}
+
+caption {
+  color: #4a4a4a;
+  font-style: italic;
+  text-align: left;
+  padding-bottom: 0.5rem;
+}
+
+th,
+td {
+  border: 1px solid #b6b6b6;
+  padding: 0.5rem;
+  text-align: left;
+}
+
+thead th {
+  background-color: hsl(219, 53%, 25%);
+  color: #ffffff;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+}
+
+tbody tr:nth-child(even) {
+  background-color: hsl(219, 30%, 95%);
+}
+
+tbody tr:nth-child(odd) {
+  background-color: #ffffff;
+}
+
+td.libero {
+  background-color: hsl(145, 30%, 91%);
+  color: hsl(152, 40%, 25%);
+  font-weight: bold;
+}
+
+.intervallo {
+  color: #767676;
+  font-style: italic;
+  text-align: center;
+}
+
+.nota {
+  color: #4a4a4a;
+  font-size: 0.85rem;
+}
+
+/* --------------------------------------------------------------------------
+   9. Pagina di prenotazione
+   -------------------------------------------------------------------------- */
+
+fieldset {
+  border: 1px solid #c8c8c4;
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+
+legend {
+  color: #1f3864;
+  font-weight: bold;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+  padding: 0 0.5rem;
+}
+
+label {
+  font-size: 0.9rem;
+  color: #333333;
+}
+
+.campo {
+  font-family: inherit;   /* i campi non ereditano il carattere: va detto */
+  font-size: 1rem;
+  padding: 0.4rem;
+  border: 1px solid #9a9a96;
+  background-color: #ffffff;
+}
+
+.pulsante-principale,
+.pulsante-secondario {
+  font-family: inherit;
+  font-size: 0.95rem;
+  padding: 0.6em 1.2em;   /* em: la spaziatura cresce con il testo del pulsante */
+}
+
+.pulsante-principale {
+  background-color: #1f3864;
+  color: #ffffff;
+  font-weight: bold;
+  border: 1px solid #1f3864;
+}
+
+.pulsante-secondario {
+  background-color: #e4e4e4;
+  color: #222222;
+  border: 1px solid #9a9a96;
+}
+
+/* --------------------------------------------------------------------------
+   10. Riquadro laterale e piè di pagina
+   -------------------------------------------------------------------------- */
+
+aside {
+  background-color: hsl(219, 30%, 95%);
+  border: 1px solid #ccd4e0;
+  padding: 1rem;
+  margin-top: 1.5rem;
+}
+
+aside h2 {
+  margin-top: 0;
+  font-size: 1.15rem;
+}
+
+footer {
+  color: #666666;
+  font-size: 0.85rem;
+  border-top: 1px solid #c8c8c4;
+  padding-top: 0.75rem;
+  margin-top: 1.5rem;
+}

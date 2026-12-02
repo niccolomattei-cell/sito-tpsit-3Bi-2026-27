@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <title>Unità di misura, colori e sfondi</title>
+  <link rel="stylesheet" href="css/unita.css">
+</head>
+<body>
+
+  <header class="testata">
+    <h1>Unità di misura, colori e sfondi</h1>
+    <p>
+      Il logo che si vede a sinistra di questo titolo non è un elemento
+      <code>img</code>: è lo sfondo della testata, messo lì da
+      <code>background-image</code>.
+    </p>
+  </header>
+
+  <h2>La stessa frase, cinque unità</h2>
+
+  <p>
+    Il corpo della pagina ha <code>font-size: 1rem</code>, cioè 16 pixel.
+    Il riquadro grigio qui sotto ha <code>font-size: 20px</code>: le righe
+    che stanno dentro mostrano che cosa cambia fra un'unità assoluta, una
+    relativa al genitore e una relativa alla radice del documento.
+  </p>
+
+  <div class="contenitore-venti">
+    <p class="misura-px">24 pixel: misura assoluta, non cambia mai.</p>
+    <p class="misura-em">1.5em: una volta e mezza il testo del contenitore, cioè 30 pixel.</p>
+    <p class="misura-rem">1.5rem: una volta e mezza il testo della radice, cioè 24 pixel.</p>
+    <p class="misura-percento">150%: si comporta come 1.5em, cioè 30 pixel.</p>
+    <p class="misura-pt">18pt: unità della carta stampata, pari a 24 pixel sullo schermo.</p>
+  </div>
+
+  <p>
+    La prova che conta si fa così: con il browser in primo piano si preme
+    <kbd>Ctrl</kbd> e <kbd>+</kbd> tre volte, poi si ricarica. Tutte le
+    misure crescono insieme perché lo zoom agisce sul pixel. Se invece si
+    cambia la dimensione del testo nelle impostazioni del browser, crescono
+    solo le misure in <code>em</code>, <code>rem</code> e percentuale: è per
+    questo che il testo non si dimensiona in pixel.
+  </p>
+
+  <h2>Le quattro notazioni di colore</h2>
+
+  <p>
+    Le prime tre righe hanno lo stesso identico colore di sfondo, scritto in
+    tre modi. La quarta usa la notazione per tonalità, saturazione e
+    luminosità: il valore è la conversione arrotondata delle altre tre, e la
+    differenza non è percepibile a occhio.
+  </p>
+
+  <p class="colore-nome">Nome inglese del colore: <code>steelblue</code></p>
+  <p class="colore-esadecimale">Notazione esadecimale: <code>#4682b4</code></p>
+  <p class="colore-rgb">Notazione rgb: <code>rgb(70, 130, 180)</code></p>
+  <p class="colore-hsl">Notazione hsl: <code>hsl(207, 44%, 49%)</code></p>
+
+  <p class="colore-trasparente">
+    Con un quarto valore si ottiene la trasparenza:
+    <code>rgba(70, 130, 180, 0.25)</code>. Lo sfondo di questo paragrafo
+    lascia intravedere quello della pagina.
+  </p>
+
+  <h2>Le proprietà dello sfondo</h2>
+
+  <div class="sfondo-composto">
+    <p>
+      Questo riquadro ha un colore di sfondo e un'immagine di sfondo
+      ripetuta soltanto sull'asse orizzontale, ancorata in basso.
+    </p>
+  </div>
+
+  <h2>Le proprietà del testo</h2>
+
+  <p class="testo-lavorato">
+    Questo paragrafo è allineato a destra, scritto tutto in maiuscolo con
+    lettere distanziate e con interlinea larga il doppio del carattere.
+  </p>
+
+  <footer>
+    <p>Esempio del modulo M3 - Laboratorio di TPSIT, classe 3Bi.</p>
+  </footer>
+
+</body>
+</html>

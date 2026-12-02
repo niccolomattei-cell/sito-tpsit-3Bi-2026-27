@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <title>Avvisi - stile incorporato</title>
+
+  <!--
+    Secondo modo: stile incorporato, cioè l'elemento style
+    nell'intestazione. Le decisioni stanno tutte in un punto solo e
+    valgono per tutti gli elementi della pagina. Il limite è che valgono
+    solo per questa pagina: le altre tre pagine del sito dovrebbero
+    contenerne una copia.
+  -->
+  <style>
+    body {
+      font-family: Verdana, Geneva, sans-serif;
+      color: #222222;
+      background-color: #f4f4f2;
+    }
+
+    h1 {
+      color: #1f3864;
+    }
+
+    h2 {
+      color: #1f3864;
+    }
+
+    article {
+      background-color: #ffffff;
+    }
+
+    .data-pubblicazione {
+      color: #767676;
+      font-style: italic;
+    }
+
+    footer {
+      color: #666666;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Avvisi del laboratorio</h1>
+
+  <article>
+    <h2>Chiusura per manutenzione</h2>
+    <p>
+      Martedì 10 novembre il laboratorio resta chiuso per la sostituzione
+      dell'impianto di rete. Le lezioni previste in aula 214 si svolgono in
+      aula 108.
+    </p>
+    <p class="data-pubblicazione">Pubblicato il 6 novembre 2026.</p>
+  </article>
+
+  <article>
+    <h2>Prenotazioni pomeridiane</h2>
+    <p>
+      Da lunedì 16 novembre le richieste per le ore pomeridiane vanno
+      presentate entro le 12:00 del giorno precedente e non più entro le
+      17:00.
+    </p>
+    <p class="data-pubblicazione">Pubblicato il 9 novembre 2026.</p>
+  </article>
+
+  <footer>
+    <p>Laboratorio di informatica - ITT "G. Marconi", Rovereto.</p>
+  </footer>
+
+</body>
+</html>

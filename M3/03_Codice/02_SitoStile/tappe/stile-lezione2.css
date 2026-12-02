@@ -1,0 +1,188 @@
+/* ==========================================================================
+   Sito del laboratorio di informatica - foglio di stile
+   Tappa 2 di 5, lezione del 16 novembre 2026.
+   Argomento: selettori di classe, di identificatore, di discendenza e di
+   figlio, raggruppamento, pseudo-classi, specificità ed ereditarietà.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Impostazioni generali ereditate dal corpo della pagina
+   -------------------------------------------------------------------------- */
+
+body {
+  font-family: Verdana, Geneva, sans-serif;
+  color: #222222;
+  background-color: #f4f4f2;
+}
+
+/* Raggruppamento: un solo blocco di dichiarazioni per tre selettori.
+   Sostituisce le tre regole separate della lezione 1. */
+
+h1,
+h2,
+h3 {
+  color: #1f3864;
+}
+
+a {
+  color: #1f3864;
+}
+
+footer {
+  color: #666666;
+}
+
+code {
+  font-family: Consolas, "Courier New", monospace;
+  background-color: #ececec;
+}
+
+/* --------------------------------------------------------------------------
+   2. Testata: selettore di classe
+   -------------------------------------------------------------------------- */
+
+.sottotitolo {
+  color: #4a4a4a;
+  letter-spacing: 1px;
+}
+
+/* --------------------------------------------------------------------------
+   3. Barra di navigazione: discendenza, pseudo-classe e specificità
+   -------------------------------------------------------------------------- */
+
+/* Selettore di discendenza: tutti gli elementi a che stanno dentro nav,
+   a qualunque profondità. Specificità 0-0-2. */
+
+nav a {
+  color: #1f3864;
+  text-decoration: none;
+}
+
+/* Pseudo-classe: la regola vale solo mentre il puntatore è sopra
+   il collegamento. Specificità 0-1-2, perché :hover conta come una classe. */
+
+nav a:hover {
+  color: #b4441c;
+  text-decoration: underline;
+}
+
+/* La voce che corrisponde alla pagina aperta.
+   Specificità 0-1-0: una classe. Vince su nav a, che vale 0-0-2, perché
+   una classe pesa più di un numero qualsiasi di elementi. Provare a
+   scambiare l'ordine delle due regole non cambia nulla: qui decide la
+   specificità, non la posizione nel file. */
+
+.voce-attiva {
+  color: #b4441c;
+  font-weight: bold;
+}
+
+/* --------------------------------------------------------------------------
+   4. Avvisi della pagina principale: classe su un elemento semantico
+   -------------------------------------------------------------------------- */
+
+.avviso {
+  background-color: #ffffff;
+}
+
+.data-pubblicazione {
+  color: #767676;
+  font-style: italic;
+}
+
+/* --------------------------------------------------------------------------
+   5. Pagina delle attrezzature: classe, figlio ed ereditarietà
+   --------------------------------------------------------------------------
+   La sezione da riquadrare porta già l'identificatore postazioni, che le
+   serve per essere raggiunta dal collegamento interno href="#postazioni".
+   Il selettore #postazioni funzionerebbe, e vale 1-0-0: più di qualunque
+   combinazione di classi. Non lo usiamo per due motivi, ed è la ragione
+   per cui nell'HTML è stata aggiunta la classe scheda-sezione.
+   Il primo è che una specificità così alta rende difficile sovrascrivere
+   la regola più avanti. Il secondo è che nel sito lo stesso identificatore
+   compare due volte, su due pagine diverse: postazioni è anche il campo
+   numerico del modulo di prenotazione. L'HTML resta valido, perché le due
+   pagine sono distinte, ma il foglio di stile è uno solo e la regola
+   raggiungerebbe anche quel campo, disegnandolo diverso da tutti gli altri.
+   È l'incidente che questo modulo insegna a evitare.                       */
+
+.scheda-sezione {
+  background-color: #ffffff;
+}
+
+.scheda-tecnica dt {
+  color: #1f3864;
+  font-weight: bold;
+}
+
+/* Selettore di figlio: solo le voci che sono figlie dirette dell'elenco
+   contenuto nella sezione del software, cioè le quattro voci di primo livello.
+   L'elenco annidato dei browser non corrisponde al selettore. */
+
+.elenco-programmi > ul > li {
+  font-weight: bold;
+}
+
+/* Il grassetto però si vede anche sui browser annidati, perché
+   font-weight è una proprietà che si eredita: l'elenco interno la riceve
+   dalla voce che lo contiene. Per riportarlo a peso normale serve una
+   regola esplicita. È il caso da discutere sull'ereditarietà. */
+
+.elenco-programmi > ul > li ul {
+  font-weight: normal;
+}
+
+/* --------------------------------------------------------------------------
+   6. Tabella dell'orario: pseudo-classe strutturale e classe su un elemento
+   -------------------------------------------------------------------------- */
+
+/* :nth-child(even) corrisponde alle righe di posto pari dentro tbody.
+   Il risultato è la classica alternanza di colore che rende la tabella
+   leggibile senza aggiungere una sola classe nell'HTML. */
+
+tbody tr:nth-child(even) {
+  background-color: #eef1f6;
+}
+
+tbody tr:nth-child(odd) {
+  background-color: #ffffff;
+}
+
+/* Selettore di elemento e classe insieme: le celle td che portano
+   class="libero". Specificità 0-1-1, quindi vince sulle due regole
+   precedenti per la proprietà background-color. */
+
+td.libero {
+  background-color: #e2efe6;
+  color: #26593f;
+  font-weight: bold;
+}
+
+.intervallo {
+  color: #767676;
+  font-style: italic;
+}
+
+.nota {
+  color: #4a4a4a;
+}
+
+/* --------------------------------------------------------------------------
+   7. Pagina di prenotazione
+   -------------------------------------------------------------------------- */
+
+legend {
+  color: #1f3864;
+  font-weight: bold;
+}
+
+.pulsante-principale {
+  background-color: #1f3864;
+  color: #ffffff;
+  font-weight: bold;
+}
+
+.pulsante-secondario {
+  background-color: #e4e4e4;
+  color: #222222;
+}

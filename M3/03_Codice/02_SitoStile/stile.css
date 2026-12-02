@@ -1,0 +1,393 @@
+/* ==========================================================================
+   Sito del laboratorio di informatica - foglio di stile
+   Tappa 5 di 5, lezione del 7 dicembre 2026. Versione finale del modulo M3.
+
+   È il foglio collegato dalle quattro pagine con l'elemento link.
+   Le versioni intermedie sono in tappe/: per rivedere il sito com'era alla
+   fine di una lezione basta cambiare il valore di href nel link della
+   pagina, per esempio in tappe/stile-lezione2.css.
+
+   Nessuna regola di questo foglio usa Flexbox, griglia, posizionamento
+   assoluto o interrogazioni sui media: sono argomenti del modulo M4.
+   La disposizione è quella del flusso normale, governata da display.
+   ========================================================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+/* --------------------------------------------------------------------------
+   1. Base delle unità relative e sfondo della finestra
+   -------------------------------------------------------------------------- */
+
+html {
+  font-size: 100%;
+  background-color: #e5e5e0;
+}
+
+/* --------------------------------------------------------------------------
+   2. Corpo della pagina
+   -------------------------------------------------------------------------- */
+
+body {
+  font-family: Verdana, Geneva, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #222222;
+  background-color: rgb(244, 244, 242);
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: 1.5rem;
+  border: 1px solid #d0d0cc;
+}
+
+/* --------------------------------------------------------------------------
+   3. Gerarchia tipografica
+   -------------------------------------------------------------------------- */
+
+h1,
+h2,
+h3 {
+  color: #1f3864;
+  line-height: 1.25;
+}
+
+h1 {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+h2 {
+  font-size: 1.4rem;
+  margin-top: 1.5rem;
+}
+
+h3 {
+  font-size: 1.15rem;
+}
+
+p {
+  margin: 0 0 1rem 0;
+}
+
+a {
+  color: #1f3864;
+}
+
+a:hover {
+  color: #b4441c;
+}
+
+code {
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 0.9em;
+  background-color: #ececec;
+  padding: 1px 4px;
+  border: 1px solid #dcdcdc;
+}
+
+/* Le immagini sono elementi in linea con dimensioni proprie: senza questa
+   regola la pianta dell'aula esce dalla colonna quando la finestra è
+   stretta. max-width in percentuale la fa rientrare, height: auto le
+   conserva le proporzioni. */
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* --------------------------------------------------------------------------
+   4. Testata: il logo e il sottotitolo affiancati
+   --------------------------------------------------------------------------
+   Il paragrafo del sottotitolo è un elemento di blocco e andrebbe a capo
+   sotto il logo. Dichiarandolo inline-block si comporta come un elemento
+   in linea rispetto agli altri, cioè resta sulla stessa riga, e come un
+   elemento di blocco al proprio interno, cioè accetta larghezza, margini
+   e spaziatura interna. vertical-align allinea i due al centro. */
+
+header {
+  padding-bottom: 0.75rem;
+  border-bottom: 3px solid #1f3864;
+  margin-bottom: 1rem;
+}
+
+header img {
+  vertical-align: middle;
+}
+
+.sottotitolo {
+  display: inline-block;
+  vertical-align: middle;
+  margin: 0 0 0 1rem;
+  color: #4a4a4a;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* --------------------------------------------------------------------------
+   5. Barra di navigazione orizzontale nel flusso normale
+   --------------------------------------------------------------------------
+   Le voci di un elenco sono elementi di blocco e si incolonnano. Con
+   display: inline-block restano una accanto all'altra. Il collegamento,
+   anch'esso inline-block, riceve una spaziatura interna: l'area su cui si
+   può fare clic diventa tutto il rettangolo della voce e non solo il
+   testo. Nel modulo M4 questa stessa barra verrà rifatta con Flexbox. */
+
+nav ul {
+  list-style-type: none;
+  margin: 0 0 1.5rem 0;
+  padding: 0;
+  border-bottom: 2px solid #1f3864;
+}
+
+nav li {
+  display: inline-block;
+}
+
+nav a {
+  display: inline-block;
+  padding: 0.5rem 0.9rem;
+  color: #1f3864;
+  text-decoration: none;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+}
+
+nav a:hover {
+  background-color: #e6e9f0;
+  color: #b4441c;
+}
+
+.voce-attiva {
+  background-color: #1f3864;
+  color: #ffffff;
+  font-weight: bold;
+}
+
+/* La pseudo-classe va ripetuta sulla voce attiva, altrimenti passando
+   sopra con il puntatore vince la regola nav a:hover, che ha specificità
+   0-1-2 contro lo 0-1-0 della sola classe. */
+
+.voce-attiva:hover {
+  background-color: #1f3864;
+  color: #ffffff;
+}
+
+/* --------------------------------------------------------------------------
+   6. Avvisi della pagina principale
+   -------------------------------------------------------------------------- */
+
+.avviso {
+  background-color: #ffffff;
+  padding: 1rem;
+  border: 1px solid #dcdcd8;
+  border-left: 5px solid #b4441c;
+  margin-bottom: 1rem;
+}
+
+.avviso h3 {
+  margin-top: 0;
+}
+
+.data-pubblicazione {
+  color: #767676;
+  font-size: 0.85rem;
+  font-style: italic;
+  margin-bottom: 0;
+}
+
+/* --------------------------------------------------------------------------
+   7. Pagina delle attrezzature
+   --------------------------------------------------------------------------
+   Le due sezioni portano già un identificatore, che serve loro per essere
+   raggiunte dai collegamenti interni della pagina. Per lo stile usiamo
+   invece le classi scheda-sezione ed elenco-programmi, aggiunte nell'HTML:
+   gli identificatori servono a essere raggiunti da un collegamento, le
+   classi a essere colorate. Il motivo non è formale: postazioni è anche
+   l'identificatore del campo numerico del modulo di prenotazione, e una
+   regola #postazioni avrebbe raggiunto anche quello.                       */
+
+.scheda-sezione {
+  background-color: #ffffff;
+  padding: 1rem;
+  border: 1px solid #dcdcd8;
+}
+
+.scheda-tecnica dt {
+  color: #1f3864;
+  font-weight: bold;
+  margin-top: 0.5rem;
+}
+
+.scheda-tecnica dd {
+  margin-left: 1.5rem;
+}
+
+.elenco-programmi > ul > li {
+  font-weight: bold;
+  margin-bottom: 0.25rem;
+}
+
+.elenco-programmi > ul > li ul {
+  font-weight: normal;
+  margin-top: 0.25rem;
+}
+
+/* --------------------------------------------------------------------------
+   8. Tabella dell'orario
+   -------------------------------------------------------------------------- */
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.9rem;
+}
+
+caption {
+  color: #4a4a4a;
+  font-style: italic;
+  text-align: left;
+  padding-bottom: 0.5rem;
+}
+
+th,
+td {
+  border: 1px solid #b6b6b6;
+  padding: 0.5rem;
+  text-align: left;
+}
+
+thead th {
+  background-color: hsl(219, 53%, 25%);
+  color: #ffffff;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+}
+
+tbody tr:nth-child(even) {
+  background-color: hsl(219, 30%, 95%);
+}
+
+tbody tr:nth-child(odd) {
+  background-color: #ffffff;
+}
+
+tbody tr:hover {
+  background-color: hsl(45, 70%, 92%);
+}
+
+td.libero {
+  background-color: hsl(145, 30%, 91%);
+  color: hsl(152, 40%, 25%);
+  font-weight: bold;
+}
+
+.intervallo {
+  color: #767676;
+  font-style: italic;
+  text-align: center;
+}
+
+.nota {
+  color: #4a4a4a;
+  font-size: 0.85rem;
+}
+
+/* --------------------------------------------------------------------------
+   9. Pagina di prenotazione
+   -------------------------------------------------------------------------- */
+
+fieldset {
+  border: 1px solid #c8c8c4;
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+
+legend {
+  color: #1f3864;
+  font-weight: bold;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+  padding: 0 0.5rem;
+}
+
+/* label resta un elemento in linea: le etichette dei campi di testo vanno
+   a capo grazie al br già presente nell'HTML, quelle dei pulsanti di
+   scelta devono restare accanto al campo. */
+
+label {
+  font-size: 0.9rem;
+  color: #333333;
+}
+
+/* La classe campo è stata aggiunta nell'HTML ai soli campi che accettano
+   testo. Pulsanti di scelta e caselle da spuntare non la portano: sono
+   disegnati dal sistema operativo e non vanno toccati. */
+
+.campo {
+  font-family: inherit;
+  font-size: 1rem;
+  padding: 0.4rem;
+  border: 1px solid #9a9a96;
+  background-color: #ffffff;
+}
+
+.campo:hover {
+  border-color: #1f3864;
+}
+
+.pulsante-principale,
+.pulsante-secondario {
+  font-family: inherit;
+  font-size: 0.95rem;
+  padding: 0.6em 1.2em;
+}
+
+.pulsante-principale {
+  background-color: #1f3864;
+  color: #ffffff;
+  font-weight: bold;
+  border: 1px solid #1f3864;
+}
+
+.pulsante-principale:hover {
+  background-color: #2b4c86;
+}
+
+.pulsante-secondario {
+  background-color: #e4e4e4;
+  color: #222222;
+  border: 1px solid #9a9a96;
+}
+
+.pulsante-secondario:hover {
+  background-color: #d4d4d4;
+}
+
+/* --------------------------------------------------------------------------
+   10. Riquadro laterale e piè di pagina
+   -------------------------------------------------------------------------- */
+
+aside {
+  background-color: hsl(219, 30%, 95%);
+  border: 1px solid #ccd4e0;
+  padding: 1rem;
+  margin-top: 1.5rem;
+}
+
+aside h2 {
+  margin-top: 0;
+  font-size: 1.15rem;
+}
+
+footer {
+  color: #666666;
+  font-size: 0.85rem;
+  border-top: 1px solid #c8c8c4;
+  padding-top: 0.75rem;
+  margin-top: 1.5rem;
+}

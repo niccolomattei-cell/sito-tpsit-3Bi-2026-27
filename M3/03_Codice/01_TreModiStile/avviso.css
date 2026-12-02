@@ -1,0 +1,46 @@
+/* ==========================================================================
+   Foglio di stile esterno della pagina degli avvisi.
+   Un file CSS contiene soltanto regole: nessun tag HTML, nessun
+   <style>, nessun <link>. Il collegamento con la pagina è dichiarato
+   nell'HTML, non qui.
+   ==========================================================================
+
+   Anatomia di una regola:
+
+       h1  {  color: #1f3864;  }
+       ^      ^      ^
+       |      |      +--- valore
+       |      +---------- proprietà
+       +----------------- selettore
+
+   La coppia proprietà: valore si chiama dichiarazione e termina con il
+   punto e virgola. Le parentesi graffe racchiudono il blocco delle
+   dichiarazioni. I commenti si aprono con barra-asterisco e si chiudono
+   con asterisco-barra, e non possono essere annidati.                     */
+
+body {
+  font-family: Verdana, Geneva, sans-serif;
+  color: #222222;
+  background-color: #f4f4f2;
+}
+
+h1 {
+  color: #1f3864;
+}
+
+h2 {
+  color: #1f3864;
+}
+
+article {
+  background-color: #ffffff;
+}
+
+.data-pubblicazione {
+  color: #767676;
+  font-style: italic;
+}
+
+footer {
+  color: #666666;
+}

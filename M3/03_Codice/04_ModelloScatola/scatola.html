@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <title>Il modello a scatola e box-sizing</title>
+  <link rel="stylesheet" href="scatola.css">
+</head>
+<body>
+
+  <h1>Il modello a scatola</h1>
+
+  <p>
+    Ogni elemento di una pagina è disegnato come una scatola fatta di
+    quattro strati concentrici: il contenuto, la spaziatura interna, il
+    bordo e il margine. Questa pagina mostra i quattro strati e la
+    differenza di comportamento fra i due valori di
+    <code>box-sizing</code>.
+  </p>
+
+  <h2>I quattro strati</h2>
+
+  <div class="strati">
+    <p>Contenuto della scatola. Intorno, in ordine: spaziatura interna di 24 pixel, bordo di 6 pixel, margine di 32 pixel.</p>
+  </div>
+
+  <p>
+    Con gli strumenti per sviluppatori, scheda <em>Elementi</em>, in fondo
+    alla colonna degli stili c'è lo schema del modello a scatola: quattro
+    rettangoli annidati con i numeri di ciascuno strato. Passando il
+    puntatore su uno dei rettangoli, il browser evidenzia sulla pagina lo
+    strato corrispondente con un colore diverso.
+  </p>
+
+  <h2>Le due scatole dichiarate larghe 300 pixel</h2>
+
+  <p>
+    Le due schede che seguono hanno esattamente le stesse dichiarazioni di
+    larghezza, spaziatura interna e bordo. Cambia soltanto
+    <code>box-sizing</code>. Misurarle con il righello dello schema del
+    modello a scatola.
+  </p>
+
+  <div class="scheda-contenuto">
+    <h3>Postazione 07</h3>
+    <p>box-sizing: content-box</p>
+    <p>Occupa 356 pixel: 300 di contenuto, più 24+24 di spaziatura interna, più 4+4 di bordo.</p>
+  </div>
+
+  <div class="scheda-bordo">
+    <h3>Postazione 08</h3>
+    <p>box-sizing: border-box</p>
+    <p>Occupa 300 pixel: la spaziatura interna e il bordo stanno dentro i 300 dichiarati, e al contenuto ne restano 244.</p>
+  </div>
+
+  <h2>I margini verticali che si fondono</h2>
+
+  <p>
+    I due paragrafi qui sotto hanno entrambi 40 pixel di margine, uno sotto
+    e uno sopra. Fra loro non ci sono 80 pixel di spazio ma 40: quando due
+    margini verticali si incontrano, il browser tiene il più grande dei due
+    e scarta l'altro. È il comportamento che sorprende di più, e riguarda
+    solo i margini verticali: quelli orizzontali si sommano.
+  </p>
+
+  <p class="margine-grande">Primo paragrafo, margine inferiore di 40 pixel.</p>
+  <p class="margine-grande">Secondo paragrafo, margine superiore di 40 pixel.</p>
+
+  <h2>Le forme abbreviate</h2>
+
+  <p>
+    Le proprietà <code>margin</code> e <code>padding</code> accettano da uno
+    a quattro valori. Con un valore la misura vale su tutti e quattro i lati;
+    con due, il primo vale sopra e sotto e il secondo a destra e a sinistra;
+    con quattro si parte dall'alto e si gira in senso orario, cioè sopra,
+    destra, sotto, sinistra.
+  </p>
+
+  <footer>
+    <p>Esempio del modulo M3 - Laboratorio di TPSIT, classe 3Bi.</p>
+  </footer>
+
+</body>
+</html>

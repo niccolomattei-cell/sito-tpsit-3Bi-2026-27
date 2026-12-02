@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <title>Avvisi - foglio di stile esterno</title>
+
+  <!--
+    Terzo modo: foglio di stile esterno. L'elemento link collega la pagina
+    a un file separato. È la forma che si usa in questo corso da qui in
+    avanti: un solo file governa tutte le pagine del sito, il browser lo
+    scarica una volta sola e lo riusa, e chi legge l'HTML vede la
+    struttura senza il rumore della presentazione.
+    L'attributo rel dichiara che tipo di relazione c'è fra la pagina e il
+    file collegato; href indica dove si trova il file, con un percorso
+    relativo alla posizione della pagina.
+  -->
+  <link rel="stylesheet" href="avviso.css">
+</head>
+<body>
+
+  <h1>Avvisi del laboratorio</h1>
+
+  <article>
+    <h2>Chiusura per manutenzione</h2>
+    <p>
+      Martedì 10 novembre il laboratorio resta chiuso per la sostituzione
+      dell'impianto di rete. Le lezioni previste in aula 214 si svolgono in
+      aula 108.
+    </p>
+    <p class="data-pubblicazione">Pubblicato il 6 novembre 2026.</p>
+  </article>
+
+  <article>
+    <h2>Prenotazioni pomeridiane</h2>
+    <p>
+      Da lunedì 16 novembre le richieste per le ore pomeridiane vanno
+      presentate entro le 12:00 del giorno precedente e non più entro le
+      17:00.
+    </p>
+    <p class="data-pubblicazione">Pubblicato il 9 novembre 2026.</p>
+  </article>
+
+  <footer>
+    <p>Laboratorio di informatica - ITT "G. Marconi", Rovereto.</p>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <title>Tre regole che non funzionano - bacheca del laboratorio</title>
+  <link rel="stylesheet" href="specificita.css">
+</head>
+<body>
+
+  <h1>Bacheca del laboratorio</h1>
+
+  <p>
+    Questa pagina non è sbagliata: è la fotografia di tre situazioni in cui
+    una regola CSS scritta correttamente non produce l'effetto atteso.
+    Va aperta con gli strumenti per sviluppatori, scheda
+    <em>Elementi</em>, e va guardata la colonna degli stili: le regole
+    scartate dal browser compaiono barrate.
+  </p>
+
+  <h2>Caso 1 - l'avviso urgente che resta grigio</h2>
+
+  <p>
+    Chi ha scritto il foglio di stile voleva il primo avviso in rosso e ha
+    aggiunto la regola per la classe <code>urgente</code>. L'avviso è
+    rimasto grigio.
+  </p>
+
+  <ul id="elenco-avvisi">
+    <li class="urgente">Postazione 14 fuori servizio: guasto all'alimentatore</li>
+    <li>Aggiornamento di Visual Studio Code su tutte le postazioni</li>
+    <li>Chiusura per manutenzione dell'impianto di rete, martedì 10 novembre</li>
+  </ul>
+
+  <h2>Caso 2 - la scheda che doveva essere azzurra</h2>
+
+  <p>
+    La regola che dà lo sfondo azzurro alla scheda esiste, è scritta bene ed
+    è la prima del gruppo. Più avanti nel file ne compare un'altra identica
+    per selettore e diversa per valore: a parità di specificità decide
+    l'ordine, e l'ultima scritta vince.
+  </p>
+
+  <div class="scheda">
+    <h3>Aula 214</h3>
+    <p>24 postazioni, apertura dalle 8:00 alle 17:00, secondo piano.</p>
+  </div>
+
+  <h2>Caso 3 - la nota che ignora il foglio di stile</h2>
+
+  <p>
+    La nota qui sotto dovrebbe essere rossa e in grassetto, perché porta la
+    classe <code>nota-importante</code>. Nell'HTML è rimasto un attributo
+    <code>style</code> scritto mesi fa: lo stile in linea vince su qualunque
+    regola del foglio esterno, indipendentemente dalla specificità.
+  </p>
+
+  <p class="nota-importante" style="color: #767676; font-weight: normal;">
+    Le richieste presentate dopo le 12:00 del giorno precedente non vengono
+    accolte.
+  </p>
+
+  <h2>Che cosa guardare nel pannello degli stili</h2>
+
+  <ol>
+    <li>Fare clic con il tasto destro sull'elemento e scegliere <em>Ispeziona</em>.</li>
+    <li>Nella colonna di destra leggere le regole dall'alto verso il basso: sono in ordine di peso decrescente.</li>
+    <li>Cercare le dichiarazioni barrate: sono quelle che il browser ha scartato. Se accanto non c'è alcuna icona di avviso, le ha scartate perché un'altra regola ha vinto, ed è il caso di questa pagina.</li>
+    <li>Leggere, accanto a ogni regola, il nome del file e il numero di riga: è lì che va fatta la correzione.</li>
+    <li>Aprire la voce <em>Calcolato</em> per vedere il valore che ha vinto e da quale regola proviene.</li>
+  </ol>
+
+  <footer>
+    <p>
+      La versione corretta delle tre situazioni è in
+      <code>specificita-corretto.html</code>.
+    </p>
+  </footer>
+
+</body>
+</html>

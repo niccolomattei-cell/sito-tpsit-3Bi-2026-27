@@ -1,0 +1,132 @@
+/* ==========================================================================
+   Tre regole che non funzionano.
+   Il foglio è volutamente difettoso: serve a vedere nel pannello degli
+   stili che cosa succede quando due regole si contendono lo stesso
+   elemento. La versione corretta è specificita-corretto.css.
+   ==========================================================================
+
+   Come si conta la specificità di un selettore. Si contano tre numeri,
+   nell'ordine:
+
+       identificatori - classi - elementi
+
+   Il confronto avviene da sinistra verso destra: un solo identificatore
+   batte qualunque numero di classi, e una sola classe batte qualunque
+   numero di elementi. Le pseudo-classi come :hover e :nth-child contano
+   come classi. Il selettore universale * non conta nulla.
+
+       h1                     0-0-1
+       .urgente               0-1-0
+       #elenco-avvisi         1-0-0
+       nav ul li a            0-0-4
+       #elenco-avvisi li      1-0-1
+       li.urgente             0-1-1
+       nav a:hover            0-1-2
+
+   A parità dei tre numeri decide l'ordine di scrittura: vince l'ultima
+   regola incontrata nel file. Lo stile in linea, cioè l'attributo style
+   sull'elemento, sta fuori da questo conteggio e vince sempre su tutto
+   ciò che è scritto in un foglio di stile.                                */
+
+body {
+  font-family: Verdana, Geneva, sans-serif;
+  color: #222222;
+  background-color: #f4f4f2;
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 1.5rem;
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3 {
+  color: #1f3864;
+}
+
+/* --------------------------------------------------------------------------
+   Caso 1: 1-0-1 contro 0-1-0
+   --------------------------------------------------------------------------
+   La prima regola vale 1-0-1: un identificatore e un elemento.
+   La seconda vale 0-1-0: una sola classe. Perde, e nel pannello degli
+   stili la sua dichiarazione color compare barrata. Spostarla in fondo al
+   file non serve a niente: l'ordine conta solo a parità di specificità.
+
+   Due correzioni possibili. La prima, da preferire, abbassa la specificità
+   della regola generale sostituendo l'identificatore con una classe. La
+   seconda alza quella della regola particolare:
+
+       .elenco-avvisi li { color: #333333; }   -->  0-1-1
+       .urgente          { color: #b3261e; }   -->  0-1-0, perde ancora
+
+   quindi la prima correzione da sola non basta: va accompagnata da
+   li.urgente, che vale 0-1-1 e vince per ordine di scrittura. È esattamente
+   quello che fa specificita-corretto.css.                                  */
+
+#elenco-avvisi li {
+  color: #333333;
+}
+
+.urgente {
+  color: #b3261e;
+  font-weight: bold;
+}
+
+/* --------------------------------------------------------------------------
+   Caso 2: due regole identiche per specificità, vince l'ultima
+   --------------------------------------------------------------------------
+   Entrambe valgono 0-1-0. Il browser applica la seconda perché è scritta
+   dopo. Nel pannello degli stili le due regole compaiono una sotto
+   l'altra, con la dichiarazione della prima barrata e il numero di riga di
+   entrambe accanto al nome del file: è così che si trova il duplicato. */
+
+.scheda {
+  background-color: #dfe7f3;
+  border: 1px solid #b8c6dd;
+  padding: 1rem;
+}
+
+.scheda h3 {
+  margin-top: 0;
+}
+
+/* Trenta righe più in basso, aggiunta da chi non si era accorto della
+   regola precedente. */
+
+.scheda {
+  background-color: #ffffff;
+}
+
+/* --------------------------------------------------------------------------
+   Caso 3: lo stile in linea vince sul foglio esterno
+   --------------------------------------------------------------------------
+   Nel pannello degli stili l'attributo style compare in cima alla colonna,
+   sotto l'etichetta element.style, e la regola .nota-importante appare
+   subito sotto con le due dichiarazioni barrate. La correzione non si fa
+   nel CSS: si toglie l'attributo style dall'HTML. */
+
+.nota-importante {
+  color: #b3261e;
+  font-weight: bold;
+}
+
+/* --------------------------------------------------------------------------
+   L'ultima carta, quella che conviene non giocare
+   --------------------------------------------------------------------------
+   Aggiungendo !important a una dichiarazione la si porta davanti a tutto,
+   stile in linea compreso:
+
+       .nota-importante { color: #b3261e !important; }
+
+   Funziona, e per questo è pericoloso: risolve il sintomo e lascia il
+   conflitto dove sta. Il primo !important ne chiama un secondo per
+   sovrascriverlo, e in un mese il foglio di stile non è più governabile.
+   In questo corso !important non si usa: si sistema il selettore.        */
+
+footer {
+  color: #666666;
+  border-top: 1px solid #c8c8c4;
+  padding-top: 0.75rem;
+  margin-top: 2rem;
+  font-size: 0.85rem;
+}

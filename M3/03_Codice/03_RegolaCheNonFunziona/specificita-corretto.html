@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <title>Le tre regole corrette - bacheca del laboratorio</title>
+  <link rel="stylesheet" href="specificita-corretto.css">
+</head>
+<body>
+
+  <h1>Bacheca del laboratorio</h1>
+
+  <p>
+    Stessa pagina di <code>specificita.html</code>, con le tre situazioni
+    risolte. Nell'HTML è cambiata una cosa sola: l'identificatore
+    <code>elenco-avvisi</code> è diventato una classe e l'attributo
+    <code>style</code> dell'ultimo paragrafo è stato tolto. Tutto il resto
+    è stato sistemato nel foglio di stile.
+  </p>
+
+  <h2>Caso 1 - l'avviso urgente è rosso</h2>
+
+  <ul class="elenco-avvisi">
+    <li class="urgente">Postazione 14 fuori servizio: guasto all'alimentatore</li>
+    <li>Aggiornamento di Visual Studio Code su tutte le postazioni</li>
+    <li>Chiusura per manutenzione dell'impianto di rete, martedì 10 novembre</li>
+  </ul>
+
+  <h2>Caso 2 - la scheda è azzurra</h2>
+
+  <div class="scheda">
+    <h3>Aula 214</h3>
+    <p>24 postazioni, apertura dalle 8:00 alle 17:00, secondo piano.</p>
+  </div>
+
+  <h2>Caso 3 - la nota segue il foglio di stile</h2>
+
+  <p class="nota-importante">
+    Le richieste presentate dopo le 12:00 del giorno precedente non vengono
+    accolte.
+  </p>
+
+  <footer>
+    <p>
+      Nessuna dichiarazione di questo foglio usa <code>!important</code>:
+      i conflitti sono stati risolti sui selettori.
+    </p>
+  </footer>
+
+</body>
+</html>
